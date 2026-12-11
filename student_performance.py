@@ -1,9 +1,7 @@
 ##### Dataset Link: https://www.kaggle.com/datasets/spscientist/students-performance-in-exams #####
 
 
-### Libraries/Packages ###
-import os
-import sys
+### Imports ###
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
@@ -20,22 +18,19 @@ CLUSTER_FEATURES = [
 ]
 
 
-### Functions/Methods ###
-## Read the file path and return it to a variable ##
-def read_dataset(file):
+### Logic ###
+def read_dataset(file): # Read the file path and return it to a variable.
     ## Dataframe - dtype: Declare specific types ##
     df = pd.read_csv(file, dtype={'math score': int, 'reading score': int, 'writing score': int})
     return df
 
 
-## Calculate the average for every Student ##
-def average(data):
+def average(data): # Calculate the average for every Student.
     data['average score'] = (data['math score'] + data['reading score'] + data['writing score'])/3
     return data
 
 
-## Convert strings records to numeric data - mapping ##
-def numeric_conversion(data):
+def numeric_conversion(data): # Convert strings records to numeric data - mapping.
     ## Mapping ##
     gender_mapping = {'female': 0, 'male': 1}
     race_mapping = {'group A': 0, 'group B': 1, 'group C': 2, 'group D': 3, 'group E': 4}
@@ -53,8 +48,7 @@ def numeric_conversion(data):
     return data
 
 
-## Ask the user on how many Intervals/Clusters they want the data to be split into ##
-def intervals():
+def intervals(): # Ask the user on how many Intervals/Clusters they want the data to be split into.
     while True:
         try:
             num_intervals = int(input("[SYSTEM] How many Intervals do you wish to have? -> "))
@@ -66,8 +60,7 @@ def intervals():
             print(f"Input was invalid, enter an integer. Log: {e}")
 
 
-## Enter the Data for a New Student ##
-def add_student():
+def add_student(): # Enter the Data for a New Student.
     student_data = {}
 
     ## Gender ##
@@ -153,8 +146,7 @@ def add_student():
     return student_data
 
 
-## Find the closest Students to each new addded one ##
-def close_students(new_data, data):
+def close_students(new_data, data): # Find the closest Students to each new addded one.
     ## Filter Students for the new data - make a copy of the original DataFrame ##
     same_cluster = data[data['cluster'] == new_data['cluster'].values[0]].copy()
     same_cluster_cp = same_cluster[['math score', 'reading score', 'writing score']].copy()
