@@ -2,3 +2,10 @@ __pycache__/
 *.pyc
 .venv/
 CLAUDE.md
+
+# Python virtual environment
+venv/
+.venv/
+
+## VS Code Settings ##
+.vscode/
