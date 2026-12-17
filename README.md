@@ -14,6 +14,19 @@ This Python program uses machine learning tools to analyze and graph data that r
 
   - Data Visualization: With Matplotlib, it generates a scatter plot containing the clusters created by the KMeans algorithm.
 
+## Setup
+```bash
+# Create a virtual environment
+python -m venv venv
+
+# Activate it
+.\venv\Scripts\Activate.ps1   # Windows (PowerShell)
+source venv/bin/activate      # macOS / Linux
+
+# Install the requirements
+pip install -r requirements.txt
+```
+
 ## Usage
 
   - Clone the repository.
