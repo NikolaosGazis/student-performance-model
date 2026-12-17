@@ -1,5 +1,8 @@
 # Student Performance Model
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat)](LICENSE)
+
 ## Description
 
 This Python program uses machine learning tools to analyze and graph data that represent the performance results for students. It reads a dataset, categorizes student performances and displays statistics for each group, where the user can add further information about students. KMeans clustering is utilized in the program to group students according to their scores, which allows determining peers who are closest with almost equal results.
